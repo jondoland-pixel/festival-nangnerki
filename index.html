@@ -69,6 +69,16 @@ body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--brun);backgro
 /* Liens de texte */
 .champ{width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;font:inherit;font-size:16px;color:var(--brun);background:var(--creme);border:2px solid var(--brun)}
 .champ::placeholder{color:#7A5A3A}
+dialog.acces{border:3px solid var(--brun);padding:0;max-width:480px;width:calc(100% - 32px);background:var(--or);color:var(--brun);box-sizing:border-box}
+dialog.acces::backdrop{background:rgba(43,20,8,.7)}
+.acces-in{padding:28px;display:flex;flex-direction:column;gap:12px}
+.acces-in h3{margin:0;font-weight:700;font-size:22px}
+.acces-in p{margin:0;font-size:16px;line-height:1.5}
+.acces-in label{font-weight:600;font-size:15px}
+.acces-x{align-self:flex-end;background:none;border:0;font:inherit;font-weight:700;font-size:15px;color:var(--brun);cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+.acces-in .btn{width:100%}
+#acces-form,#acces-ok{display:flex;flex-direction:column;gap:12px}
+#acces-form[hidden],#acces-ok[hidden]{display:none}
 .tlink{color:var(--terre)}
 .tlink:hover{color:var(--brun2)}
 
@@ -408,6 +418,8 @@ html.splash-on .splash.sortie{transform:translateY(-100%)}
 <div style="display:flex;flex-wrap:wrap;gap:12px">
 <a class="btn btn-primaire" href="https://wa.me/22366664547?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20stand%20au%20Festival%20Nangnerki%20(8e%20%C3%A9dition).">Réserver mon stand sur WhatsApp</a>
 <a class="btn btn-secondaire" href="mailto:contact@nangnerki.com?subject=R%C3%A9servation%20d%27un%20stand%20-%20Festival%20Nangnerki%202027">Réserver par e-mail</a>
+<button type="button" class="btn btn-or" data-acces="guide" aria-haspopup="dialog">Guide de l'exposant</button>
+<button type="button" class="btn btn-secondaire" data-acces="form" aria-haspopup="dialog">Formulaire d'inscription (PDF)</button>
 </div>
 </div>
 <div style="flex:1 1 320px;min-width:0;background:var(--creme);padding:32px;display:flex;flex-direction:column;gap:10px">
@@ -550,6 +562,29 @@ html.splash-on .splash.sortie{transform:translateY(-100%)}
 
 </div>
 
+<dialog id="acces" class="acces" aria-labelledby="acces-t">
+<div class="acces-in">
+<button type="button" class="acces-x" id="acces-x">Fermer</button>
+<div id="acces-form">
+<h3 id="acces-t">Accéder au guide et au formulaire</h3>
+<p>Indiquez votre e-mail et votre numéro de téléphone pour consulter le guide de l'exposant et télécharger le formulaire d'inscription.</p>
+<label for="a-mail">Votre e-mail</label>
+<input id="a-mail" class="champ" type="email" autocomplete="email" placeholder="nom@exemple.com" required aria-required="true" aria-invalid="false" aria-describedby="a-err">
+<label for="a-tel">Votre numéro de téléphone</label>
+<input id="a-tel" class="champ" type="tel" autocomplete="tel" placeholder="+223 …" required aria-required="true" aria-invalid="false" aria-describedby="a-err">
+<div id="a-err" role="alert" style="font-weight:700;font-size:15px;color:#7A1A00"></div>
+<button type="button" id="a-ok" class="btn btn-primaire">Accéder</button>
+</div>
+<div id="acces-ok" hidden>
+<h3>Votre accès est ouvert</h3>
+<p>Merci. Choisissez le document à ouvrir.</p>
+<a id="a-l1" class="btn btn-primaire" href="#"></a>
+<a id="a-l2" class="btn btn-secondaire" href="#"></a>
+<p style="font-size:14px">Pour que l'équipe vous recontacte, envoyez vos coordonnées sur WhatsApp.</p>
+<a id="a-wa" class="btn btn-secondaire" href="#" target="_blank" rel="noopener">Envoyer mes coordonnées (ouvre WhatsApp)</a>
+</div>
+</div>
+</dialog>
 <script>(function(){
 var PROG=[{"label":"1–25 mars","ev":[{"periode":"1er – 25 mars","titre":"Concours de danse de balafon dans les 19 quartiers","detail":"Sélection du meilleur danseur de chaque quartier, en collaboration avec la Coordination des jeunes."},{"periode":"1er – 25 mars","titre":"Phase éliminatoire du tournoi de football inter-établissements","detail":"Inscriptions, tirage au sort et matchs éliminatoires."},{"periode":"1er – 25 mars","titre":"Journées préparatoires d'assainissement","detail":"Mobilisation des associations féminines pour l'assainissement des espaces publics."},{"periode":"20 – 25 mars","titre":"Finalisation des préparatifs et installation","detail":"Mise en place du site et des stands."}]},{"label":"26 mars","ev":[{"periode":"26 mars","titre":"Ouverture officielle du festival","detail":"Cérémonie d'ouverture sur l'esplanade du Stade Babemba Traoré."},{"periode":"26 mars – 4 avril","titre":"Foire-exposition, Village Nangnerki, gastronomie et espace enfants","detail":"Ouverts pendant toute la durée du festival."},{"periode":"26 – 28 mars","titre":"Finales et activités culturelles inter-quartiers","detail":"Les quartiers se retrouvent autour du balafon et de la danse."},{"periode":"En amont du festival (mars)","titre":"Soirée Blanche : concours de DJ performance Mix balafon","detail":"Au sein des night-clubs de Sikasso. Dress code : blanc."}]},{"label":"28 mars","ev":[{"periode":"28 mars","titre":"Nuit des communautés invitées à Sikasso","detail":"Une soirée consacrée aux communautés invitées."},{"periode":"28 – 30 mars","titre":"Formation de 30 journalistes au journalisme culturel assisté par l'IA","detail":"Fondamentaux de l'IA, outils pour les médias, vérification des informations et éthique."}]},{"label":"30 mars","ev":[{"periode":"30 mars","titre":"Rencontre des autorités transfrontalières","detail":"Valorisation des produits locaux dans la zone transfrontalière : transformation, circulation et commercialisation des produits, rôle des femmes et des jeunes."}]},{"label":"31 mars","ev":[{"periode":"31 mars","titre":"Découverte des talents locaux et défilé de mode","detail":"Nangnerki Fashion Night : bogolan, tissage et création."}]},{"label":"1er avril","ev":[{"periode":"1er avril","titre":"Nuit de l'intégration : « 1 bois, 1 000 Voix »","detail":"Cinq troupes de balafon de quatre pays."},{"periode":"1er avril","titre":"Concert géant · soirée 1 sur 4","detail":"Début des quatre soirées de concerts, avec des artistes nationaux et internationaux sur la grande scène."}]},{"label":"2–3 avril","ev":[{"periode":"2 – 3 avril","titre":"Concerts géants · soirées 2 et 3 sur 4","detail":"Soirées de musique traditionnelle, moderne et urbaine."},{"periode":"3 avril","titre":"Finale du tournoi de football inter-établissements","detail":"Remise des trophées et récompenses."}]},{"label":"4 avril","ev":[{"periode":"4 avril","titre":"Concert géant · soirée 4 sur 4","detail":"Dernière soirée de concerts sur la grande scène."},{"periode":"4 avril","titre":"Cérémonie de clôture officielle","detail":"Remise des prix et attestations, assainissement final du site."}]}];
 var $=function(i){return document.getElementById(i)};
@@ -607,6 +642,48 @@ function upd(){
 }
 nom.addEventListener('input',upd); tel.addEventListener('input',upd); fb.addEventListener('click',function(){essai=true;upd();});
 drawProfils(); upd();
+
+/* Accès au guide et au formulaire */
+try{
+var dl=$('acces'), cible='guide', KEY='nangnerki-acces-exposant';
+var DOCS={guide:{h:'guide-exposant.html',t:"Consulter le guide de l'exposant"},form:{h:'Formulaire-inscription-exposants-Nangnerki-2027.pdf',t:'Télécharger le formulaire (PDF)'}};
+var aM=$('a-mail'), aT=$('a-tel'), aE=$('a-err'), tried=false;
+function okMail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());}
+function okTel(v){return v.replace(/\D/g,'').length>=8;}
+function liens(){
+  var a=DOCS[cible], b=DOCS[cible==='guide'?'form':'guide'];
+  var l1=$('a-l1'), l2=$('a-l2');
+  l1.href=a.h; l1.textContent=a.t; l2.href=b.h; l2.textContent=b.t;
+  if(cible==='guide'){l1.removeAttribute('download');}
+  l1.target='_blank'; l2.target='_blank'; l1.rel=l2.rel='noopener';
+  var msg="Bonjour, je souhaite recevoir les informations pour exposer au Festival Nangnerki (8e édition). Mon e-mail : "+(aM.value.trim()||'(non renseigné)')+". Mon numéro : "+(aT.value.trim()||'(non renseigné)')+".";
+  $('a-wa').href='https://wa.me/22366664547?text='+encodeURIComponent(msg);
+  $('acces-form').hidden=true; $('acces-ok').hidden=false; l1.focus();
+}
+function erreurs(){
+  var m=okMail(aM.value), t=okTel(aT.value);
+  aM.setAttribute('aria-invalid',tried&&!m?'true':'false'); aT.setAttribute('aria-invalid',tried&&!t?'true':'false');
+  aE.textContent=!tried||(m&&t)?'':(!m&&!t?"Veuillez saisir un e-mail et un numéro de téléphone valides.":(!m?"Veuillez saisir un e-mail valide.":"Veuillez saisir un numéro valide (8 chiffres au minimum)."));
+  return m&&t;
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-acces]'),function(b){
+  b.addEventListener('click',function(){
+    cible=b.getAttribute('data-acces'); tried=false; aE.textContent='';
+    var deja=false; try{deja=localStorage.getItem(KEY)==='1';}catch(e){}
+    if(deja){liens();}else{$('acces-form').hidden=false;$('acces-ok').hidden=true;}
+    if(dl.showModal){dl.showModal();}else{dl.setAttribute('open','');}
+    if(!deja)aM.focus();
+  });
+});
+$('a-ok').addEventListener('click',function(){
+  tried=true; if(!erreurs())return;
+  try{localStorage.setItem(KEY,'1');}catch(e){}
+  liens();
+});
+[aM,aT].forEach(function(i){i.addEventListener('input',erreurs);i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('a-ok').click();}});});
+$('acces-x').addEventListener('click',function(){dl.close?dl.close():dl.removeAttribute('open');});
+dl.addEventListener('click',function(e){if(e.target===dl){dl.close?dl.close():dl.removeAttribute('open');}});
+}catch(e){}
 
 /* Apparition au défilement */
 try{
